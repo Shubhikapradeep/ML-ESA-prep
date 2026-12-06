@@ -1,0 +1,22 @@
+(function(root){
+const r=(x,d=4)=>Math.round(x*10**d)/10**d, lg=Math.log2;
+const H=c=>{const n=c.reduce((a,b)=>a+b,0);return n?-c.reduce((s,x)=>x?s+x/n*lg(x/n):s,0):0};
+const C={};
+C.metrics=(tp,fn,fp,tn)=>{const t=tp+fn+fp+tn;return{accuracy:r((tp+tn)/t),precision:r(tp/(tp+fp)),recall:r(tp/(tp+fn)),specificity:r(tn/(tn+fp)),f1:r(2*tp/(2*tp+fp+fn))}};
+C.ig=(parent,groups)=>{const sum=g=>g.reduce((x,y)=>x+y,0);const n=groups.reduce((a,g)=>a+sum(g),0);const w=groups.reduce((s,g)=>s+sum(g)/n*H(g),0);const gi=c=>{const m=sum(c);return 1-c.reduce((s,x)=>s+(x/m)**2,0)};
+ return{parentEntropy:r(H(parent)),weightedChild:r(w),gain:r(H(parent)-w),parentGini:r(gi(parent)),weightedGini:r(groups.reduce((s,g)=>s+sum(g)/n*gi(g),0))}};
+C.knn=(pts,q,k,metric)=>{const d=p=>metric==='manhattan'?Math.abs(p.x[0]-q[0])+Math.abs(p.x[1]-q[1]):Math.hypot(p.x[0]-q[0],p.x[1]-q[1]);const s=pts.map(p=>({...p,d:d(p)})).sort((a,b)=>a.d-b.d);const nn=s.slice(0,k);const votes={};nn.forEach(p=>votes[p.c]=(votes[p.c]||0)+1);
+ const cls=Object.entries(votes).sort((a,b)=>b[1]-a[1])[0][0];const reg=nn.every(p=>p.t!==undefined)?r(nn.reduce((a,p)=>a+p.t,0)/k):null;return{table:s.map(p=>({x:p.x,c:p.c,t:p.t,d:r(p.d)})),nearest:nn.map(p=>p.x),votes,cls,reg,tieAtK:!!(s[k]&&s[k-1].d===s[k].d)}};
+C.perceptron=(pts,eta,w,b,maxEpoch=50)=>{const log=[];for(let e=1;e<=maxEpoch;e++){let ch=0;for(const p of pts){const s=p.y*(w[0]*p.x[0]+w[1]*p.x[1]+b);if(s<=0){w=[w[0]+eta*p.y*p.x[0],w[1]+eta*p.y*p.x[1]];b+=eta*p.y;ch++;log.push(`epoch ${e} point ${p.x} y=${p.y}: score ${r(s)} ≤ 0 → update → w=(${r(w[0])}, ${r(w[1])}), b=${r(b)}`)}else log.push(`epoch ${e} point ${p.x} y=${p.y}: score ${r(s)} > 0 → ok`)}if(!ch)return{w,b,epochs:e,log,converged:true}}return{w,b,epochs:maxEpoch,log,converged:false}};
+C.hmm=(pi,A,B,O)=>{const N=pi.length,T=O.length;const al=[pi.map((p,j)=>p*B[j][O[0]])];for(let t=1;t<T;t++)al.push([...Array(N)].map((_,j)=>B[j][O[t]]*al[t-1].reduce((s,a,i)=>s+a*A[i][j],0)));
+ const de=[pi.map((p,j)=>p*B[j][O[0]])],bp=[];for(let t=1;t<T;t++){const row=[],b=[];for(let j=0;j<N;j++){let best=-1,bi=0;for(let i=0;i<N;i++){const v=de[t-1][i]*A[i][j];if(v>best){best=v;bi=i}}row.push(best*B[j][O[t]]);b.push(bi)}de.push(row);bp.push(b)}
+ let last=de[T-1].indexOf(Math.max(...de[T-1]));const path=[last];for(let t=T-2;t>=0;t--){last=bp[t][last];path.unshift(last)}
+ const be=[...Array(T)].map(()=>Array(N).fill(1));for(let t=T-2;t>=0;t--)for(let i=0;i<N;i++)be[t][i]=A[i].reduce((s,a,j)=>s+a*B[j][O[t+1]]*be[t+1][j],0);
+ return{alpha:al,delta:de,path,forwardP:al[T-1].reduce((a,b)=>a+b,0),backwardP:pi.reduce((s,p,i)=>s+p*B[i][O[0]]*be[0][i],0),beta:be}};
+C.kmeans=(pts,cent,iters)=>{const log=[];let lab=[];for(let it=1;it<=iters;it++){lab=pts.map(p=>{const d=cent.map(c=>Math.hypot(p[0]-c[0],p[1]-c[1]));return d.indexOf(Math.min(...d))});
+ const nc=cent.map((c,k)=>{const m=pts.filter((_,i)=>lab[i]===k);return m.length?[r(m.reduce((s,p)=>s+p[0],0)/m.length),r(m.reduce((s,p)=>s+p[1],0)/m.length)]:c});log.push({it,labels:lab.map(x=>x+1),centroids:nc});const same=nc.every((c,k)=>c[0]===cent[k][0]&&c[1]===cent[k][1]);cent=nc;if(same)break}return{log,centroids:cent}};
+C.nb=(rows,q,smooth)=>{const cls=[...new Set(rows.map(x=>x[x.length-1]))];const out={};for(const c of cls){const sub=rows.filter(x=>x[x.length-1]===c);let s=sub.length/rows.length;const parts=[`P(${c})=${sub.length}/${rows.length}`];q.forEach((v,j)=>{const cnt=sub.filter(x=>x[j]===v).length;const vals=new Set(rows.map(x=>x[j])).size;const p=smooth?(cnt+1)/(sub.length+vals):cnt/sub.length;s*=p;parts.push(`P(${v}|${c})=${smooth?`(${cnt}+1)/(${sub.length}+${vals})`:`${cnt}/${sub.length}`}`)});out[c]={score:s,work:parts.join(' × ')}}const tot=Object.values(out).reduce((a,b)=>a+b.score,0);for(const c in out)out[c].posterior=r(out[c].score/tot);return out};
+C.eig2=(a,b,c,d)=>{const tr=a+d,de=a*d-b*c,disc=tr*tr/4-de;if(disc<0)return{complex:true};const l1=tr/2+Math.sqrt(disc),l2=tr/2-Math.sqrt(disc);const vec=l=>{let v=Math.abs(b)>1e-12?[b,l-a]:Math.abs(c)>1e-12?[l-d,c]:(Math.abs(l-a)<1e-12?[1,0]:[0,1]);const n=Math.hypot(v[0],v[1]);return[r(v[0]/n),r(v[1]/n)]};return{l1:r(l1),l2:r(l2),v1:vec(l1),v2:vec(l2),varFrac1:r(l1/(l1+l2))}};
+C.conv=(N,F,P,S,cin,cout)=>{const o=Math.floor((N+2*P-F)/S)+1;return{out:`${o}×${o}×${cout}`,params:(F*F*cin+1)*cout}};
+root.CALC=C;if(typeof module!=='undefined')module.exports=C;
+})(typeof window!=='undefined'?window:globalThis);
