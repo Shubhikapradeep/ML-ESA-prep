@@ -49,17 +49,17 @@ P({id:'u1-trees',title:'Entropy, Information Gain, ID3, Gini/CART — all varian
 <div class="ans">Choose Y (larger gain).</div>
 
 <h3>Variant B (Dec 2025 UE23): Homework vs Project <span class="vt">ID3 · entropy, multiway split on Homework</span></h3>
-<div class="step">Parent 5 Pass / 5 Fail → H=1. Homework: Good 3P/0F (H=0), Average 2P/1F (H=0.9183), Poor 0P/4F (H=0). Weighted = 0.3·0 + 0.3·0.9183 + 0.4·0 = 0.2755 → <b>IG=0.7245</b></div>
+<div class="step">Parent 5 Pass / 5 Fail → H=1. Homework (from the paper’s table: S1 Good-Pass, S2 Avg-Pass, S3 Good-Pass, S4 Poor-Fail, S5 Poor-Fail, S6 Avg-Fail, S7 Poor-Fail, S8 Avg-Pass, S9 Good-Pass, S10 Good-Fail): Good 3P/1F (H=0.8113, weight 0.4), Average 2P/1F (H=0.9183, weight 0.3), Poor 0P/3F (H=0, weight 0.3). Weighted = 0.3245+0.2755 = 0.6000 → <b>IG=0.400</b></div>
 <div class="step">Project: Completed 5P/2F (H=0.8631) weight 0.7; Not completed 0P/3F (H=0) weight 0.3. Weighted = 0.6042 → <b>IG=0.3958</b></div>
-<div class="ans">Root = Homework.</div>
+<div class="ans">Root = Homework (0.400 vs 0.396, close, so show both calculations). Check S10 carefully: it is Good/Fail. An earlier study sheet had 0.7245 because it counted S10 as Poor.</div>
 
 <h3>Variant C: binary A, B (GSet-1) <span class="vt">ID3 · entropy, binary split</span></h3>
 <p>Rows (A,B,Class): (0,1,0) (0,0,0) (1,1,1) (1,0,1). Parent 2/2 → 1. Split A gives two pure halves → IG(A)=1. Split B gives two mixed halves (1/1 each) → IG(B)=0. <b>Root = A</b> (A perfectly predicts the class).</p>
 
 <h3>Variant D: Play-Tennis 10 rows (May 2025) <span class="vt">ID3 · entropy, full tree, multiway splits</span></h3>
-<p>6 Yes / 4 No → H = 0.9710. Gains: Weather 0.3219, Humidity 0.1245, Temperature 0.0955, Wind 0.0913 → <b>root Weather</b>. Overcast is pure Yes. Sunny splits perfectly on Temperature, Rain on Wind.</p>
-<h3>Variant E: 8-row Play-Tennis (5 Yes/3 No) <span class="vt">ID3 · entropy, multiway split on Outlook</span></h3>
-<div class="step">H(5/8,3/8)=0.9544. Outlook: Sunny 0Y/3N (0), Overcast 2Y/0N (0), Rain 2Y/1N (0.9183). Weighted = (3/8)(0.9183)=0.3444 → <b>IG=0.6100</b>. (In the May 2026 legacy 4/4 variant the same partition gives IG=0.6556.)</div>
+<p>6 Yes / 4 No → H = 0.9710. Gains: Weather 0.3219, Humidity 0.1245, Temperature 0.0955, Wind 0.0913 → <b>root Weather</b>. Overcast is pure Yes. Sunny splits perfectly on Temperature (Hot/Mild→No, Cool→Yes) or equally on Humidity (High→No, Normal→Yes): a tie at IG 0.8113, so say which you pick; Rain splits perfectly on Wind.</p>
+<h3>Variant E: 8-row Play-Tennis (4 Yes/4 No) <span class="vt">ID3 · entropy, multiway split on Outlook</span></h3>
+<div class="step">Both 8-row papers (UE21 May 2025 and May 2026) have 4 Yes / 4 No, so H=1. Outlook: Sunny 0Y/3N (0), Overcast 2Y/0N (0), Rain 2Y/1N (0.9183). Weighted = (3/8)(0.9183)=0.3444 → <b>IG(Outlook)=0.6556</b>. Other gains (May 2025 paper): Temperature 0.0613, Humidity 0.0488, Wind 0.0488. Level 2: Sunny pure No, Overcast pure Yes, Rain (2Y/1N) splits on Wind (IG 0.9183): Weak→Yes, Strong→No.</div>
 <h3>Variant F: continuous attribute, threshold X ≤ 5 <span class="vt">C4.5-style threshold split · entropy</span></h3>
 <div class="step">X=[2,3,5,7,9], labels [1,0,1,0,1]. Parent 3+/2− → 0.9710.</div>
 <div class="step">Left (X≤5) = [1,0,1] → H=0.9183, weight 3/5. Right = [0,1] → H=1, weight 2/5. Weighted = 0.5510+0.4 = 0.9510 → <b>IG ≈ 0.0200</b>.</div>

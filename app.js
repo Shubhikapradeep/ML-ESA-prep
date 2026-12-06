@@ -1,12 +1,12 @@
 (function(){
-const T=window.TOPICS=(window.TOPICS||[]);const UN={1:'Unit 1 · Foundations, trees, metrics, logistic, KNN',2:'Unit 2 · Neural nets, optimisers, SVM',3:'Unit 3 · Ensembles, Bayes, EM, HMM',4:'Unit 4 · Clustering, PCA, RL, CNN, tuning, MLOps',5:'Quick tools'};
+const T=window.TOPICS=(window.TOPICS||[]);const UN={1:'Unit 1 · Foundations, trees, metrics, logistic, KNN',2:'Unit 2 · Neural nets, optimisers, SVM',3:'Unit 3 · Ensembles, Bayes, EM, HMM',4:'Unit 4 · Clustering, PCA, RL, CNN, tuning, MLOps',5:'Quick tools',6:'Solved ESA papers (all 15)'};
 const key='mlesa.v1';let rev=JSON.parse(localStorage.getItem(key)||'{}');const save=()=>localStorage.setItem(key,JSON.stringify(rev));
 const nav=document.getElementById('nav'),main=document.getElementById('main'),qi=document.getElementById('q'),prog=document.getElementById('prog');
 function fix(h){return h}
 function draw(){
  const q=qi.value.trim().toLowerCase();
  nav.innerHTML='';main.innerHTML='';let done=0;
- for(const u of [1,2,3,4,5]){
+ for(const u of [1,2,3,4,5,6]){
   const items=T.filter(t=>t.unit===u);if(!items.length)continue;
   const h=document.createElement('h4');h.textContent=UN[u];nav.appendChild(h);
   for(const t of items){

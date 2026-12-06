@@ -1,0 +1,86 @@
+(function(){
+const {Q,S,A,W,T,M,P,L,K,OUT,note}=PH;
+const add=o=>TOPICS.push(Object.assign({unit:6,tags:'past paper solved'},o));
+add({id:'p01',title:'May 2026 · UE23CS352A · Machine Learning (set 1)',marks:'100 marks',body:
+note('Data read from the PDF pages. Full theory for each topic is in the unit pages; this is the paper solved question by question.')+
+Q('1.a','8','Confusion/kNN: query (5,5), Manhattan, k=3 on (1,3)A,10 · (5,4)B,20 · (8,6)A,15 · (4,7)B,22 · (9,1)A,8 · (7,2)B,18.')+
+S('Manhattan distances: 6, <b>1</b>, <b>4</b>, <b>3</b>, 8, 5. Nearest 3 = (5,4)B, (4,7)B, (8,6)A.')+A('(i) classification: B (2 votes to 1). (ii) regression: (20+22+15)/3 = <b>19</b>.')+
+Q('1.b','7','Spam filter TP=60, FN=40, FP=10, TN=190.')+
+S('Accuracy 250/300 = 83.33% · Precision 60/70 = 85.71% · Recall 60/100 = 60% · Specificity 190/200 = 95%.')+A('(ii) Prioritise <b>precision</b>: a false positive loses a legitimate email; a missed spam is only an annoyance. (If missing spam were costlier, favour recall.)')+
+Q('1.c','6','Bias–variance decomposition and two scenarios.')+
+S('Expected error = Bias² + Variance + σ² (irreducible noise). Bias = error from wrong/simplifying assumptions; variance = sensitivity to the training sample.')+A('Linear fit to cubic data: <b>high bias</b> (underfits). Depth-30 tree, 100% train / 55% test: <b>high variance</b> (overfits).')+
+Q('1.d','4','Concept learning, 2 binary attributes, |H|=9, examples (Round,Red)+ and (Square,Red)+.')+
+S('(i) Version space = all hypotheses in H consistent with every training example.')+A('(ii) Shape must be “?” (covers Round and Square); Colour must be Red or “?”. Version space = {⟨?,Red⟩, ⟨?,?⟩}.')+
+Q('2.a','8','Perceptron, p₁(2,3)+, p₂(1,1)+, p₃(−1,2)−, p₄(−2,1)−, w=(0,0), b=0, η=1.')+
+S('p₁: score 0 ≤ 0 → update: w=(2,3), b=1. p₂: 6>0 ok. p₃: y·score = −(−2+6+1) = −5 → update: w=(2,3)−(−1,2)=(3,1), b=0. p₄: y·score = −(−6+1+0) = 5 ok. Epoch 2: no mistakes.')+A('Final <b>w=(3,1), b=0</b>.')+
+Q('2.b','7','Hard-margin SVM, x₁=(1,1)+, x₂=(−1,−1)−.')+
+S('(i) Dual: W(α) = α₁+α₂ − ½ΣΣαᵢαⱼyᵢyⱼxᵢᵀxⱼ with constraint α₁−α₂=0, αᵢ≥0. With α₁=α₂=α: W = 2α − 4α². (ii) dW/dα = 2−8α = 0 → α₁=α₂=0.25. (iii) w = 0.25(1,1)+0.25(−1)(−1,−1) = (0.5,0.5); b = y₁−w·x₁ = 0.')+A('Boundary x₁+x₂=0; margin 2/‖w‖ = 2√2.')+
+Q('2.c','6','Neuron x=(1,2), w=(0.6,−0.2), b=0.2.')+
+S('z = 0.6−0.4+0.2 = 0.4. Sigmoid 0.5987, tanh 0.3799, ReLU 0.4.')+A('Ranges and limits: sigmoid (0,1), saturates; tanh (−1,1), saturates; ReLU [0,∞), dead units for z&lt;0.')+
+Q('2.d','4','Random forest construction; why feature subsets.')+
+A('Draw B bootstrap samples; grow a deep tree on each, but at every split consider only a random subset of features (≈√p); aggregate by vote/average. If every tree saw all features, one strong feature would dominate every tree, trees would be correlated and averaging would not reduce variance; the random subset decorrelates them. See '+K('u3-ensemble','Ensembles')+'.')+
+Q('3.a','8','Naive Bayes / MAP on the spam table; X=(Unknown, Long).')+
+S('MAP rule: ĉ = argmax P(c|x) ∝ P(x|c)P(c); MLE would use only P(x|c) (no prior). Priors 4/8 each. Spam: P(Unknown)=4/4, P(Long)=3/4 → 0.5·1·0.75 = 0.375. Not spam: 1/4 and 1/4 → 0.5·0.25·0.25 = 0.03125.')+A('P(Spam|X) = 0.375/0.40625 = <b>0.9231</b> → Spam.')+
+Q('3.b','7','Viterbi, π=(S .6, R .4), A: S→S .7, S→R .3, R→S .4, R→R .6, B: S(W .8,T .2), R(W .3,T .7), O=(W,T,W).')+
+S('δ₁ = (0.48, 0.12). δ₂(S)=0.2·max(0.336,0.048)=0.0672; δ₂(R)=0.7·max(0.144,0.072)=0.1008 (both from S). δ₃(S)=0.8·max(0.04704,0.04032)=0.037632 (from S); δ₃(R)=0.3·max(0.02016,0.06048)=0.018144 (from R).')+A('Best final state S → path <b>Sunny, Sunny, Sunny</b>, probability 0.037632.')+
+Q('3.c','6','Bayes with h₁ .40(+), h₂ .35(−), h₃ .25(−).')+
+A('(i) MAP prediction: h₁ → <b>+</b>. (ii) Bayes optimal: P(+)=0.40, P(−)=0.60 → <b>−</b>. (iii) Bayes optimal minimises expected 0-1 error because it picks the class with the largest total posterior mass; MAP ignores the other hypotheses.')+
+Q('3.d','4','GMM, μ₁=2, μ₂=8, σ²=1, π=0.5 each.')+
+S('(i) γᵢⱼ = πⱼN(xᵢ|μⱼ,σ²) / Σₖ πₖN(xᵢ|μₖ,σ²). (iii) M-step: re-estimate πⱼ=Nⱼ/N, μⱼ=Σγᵢⱼxᵢ/Nⱼ, σⱼ² = Σγᵢⱼ(xᵢ−μⱼ)²/Nⱼ using the responsibilities.')+note('The extracted PDF text lost part (ii). Check it in your paper: for x=5 both components are equally likely (γ=0.5, 0.5); for x=3, γ₁ ≈ 0.99999.')+
+Q('4.a','6','Bisecting k-means with diagram.')+
+A('Start with all points as one cluster; repeatedly choose a cluster (largest SSE), split it with 2-means (keep the best of a few tries), until K=4. Tree: root → A,B; split A → C1,C2; split B → C3,C4 (3 splits). See '+K('u4-kmeans','k-means page')+'.')+
+Q('4.b','7','PCA with Σ=[[4,2],[2,4]].')+
+S('Steps: centre, covariance, eigen-decompose, sort, project. det(Σ−λI)=(4−λ)²−4=0 → λ=6, 2. λ=6 → v=(1,1)/√2; λ=2 → (1,−1)/√2.')+A('PC1 = (0.707, 0.707); variance captured 6/8 = <b>75%</b>.')+
+Q('4.c','7','Pooling and parameter sharing on the 4×4 map.')+
+S('Max pool [[6,4],[8,9]]; average pool [[3.75,2.25],[4.5,5.25]]. Parameter sharing: one 3×3×3 filter bank (10 filters) has 280 params regardless of image size; a fully connected layer from 32×32×3 to 10 outputs has 30,730.')+
+Q('4.d','5','RL.')+
+A('Agent (learner), environment (world), state (situation), action (choice), reward (scalar feedback), policy (state→action map). Loop: observe state → act by policy → get reward and next state → update policy. Versus supervised: feedback is a delayed reward (not the correct label), and actions change future data.')
+});
+
+add({id:'p02',title:'May 2026 · UE21CS352A · Machine Intelligence (set 1)',marks:'100 marks',body:
+note('UE21 paper. Questions on Genetic Algorithms, PSO and LSTM/RNN are outside your four-unit ML notes; they have short answers and are tagged.')+
+Q('1.a','8','Confusion matrix TP=70, FN=10, FP=20, TN=100 (200 records).')+
+S('Accuracy 170/200 = 85% · Precision 70/90 = 77.78% · Recall = Sensitivity 70/80 = 87.5% · Specificity 100/120 = 83.33%.')+A('Bias–variance trade-off: simple models have high bias/low variance, complex ones the reverse; the best generalisation is at the balance, found with validation.')+
+Q('1.b','7','ID3 first split. Outlook/Play: Sunny No, Sunny No, Overcast Yes, Rain Yes, Rain Yes, Rain No, Overcast Yes, Sunny No.')+
+S('4 Yes / 4 No → H=1. Sunny 0Y/3N (0), Overcast 2Y/0N (0), Rain 2Y/1N (0.9183). Weighted = (3/8)(0.9183) = 0.3444.')+A('IG(Outlook) = 1 − 0.3444 = <b>0.6556</b>; first split on Outlook (only attribute).')+
+Q('1.c','6','kNN k=3: A (1,1),(2,2),(3,3); B (6,6),(7,7),(8,8); query (4,4).')+
+S('Distances: (3,3) 1.414; (2,2) 2.828; (6,6) 2.828; (1,1) 4.243; (7,7) 4.243; (8,8) 5.657. Top 3 = (3,3)A, (2,2)A, (6,6)B.')+A('Class <b>A</b> (2 to 1). k=1: boundary becomes jagged, follows every point (overfits). More data: boundary gets closer to the true boundary but prediction gets slower. Curse of dimensionality: distances concentrate, neighbours stop being meaningful. See '+K('u1-knn','k-NN')+'.')+
+Q('1.d','4','Recommender: Decision Tree or KNN?')+A('Recommend kNN (user/item similarity) when a good similarity measure exists; limits: scaling, sparse high-dimensional data, slow prediction. Decision tree gives interpretable rules and fast inference but overfits and is unstable. State the assumption behind your choice.')+
+Q('2.a','8','x=(0.6,0.4), w=(0.8,−0.5), b=0.2.')+S('z = 0.48−0.2+0.2 = 0.48; step → 1; sigmoid = 0.6177.')+A('Activation functions add non-linearity; without them stacked layers collapse into one linear map.')+
+Q('2.b','7','Backprop; GD vs SGD vs Adam.')+A('Backprop: forward pass, loss, output delta (ŷ−t)g′, hidden deltas via chain rule, update w←w−ηδ·input. GD: all data per step; SGD: one example (noisy); Adam: momentum + per-parameter adaptive rates with bias correction. See '+K('u2-backprop','backprop')+' and '+K('u2-optim','optimisers')+'.')+
+Q('2.c','6','CNN 32×32×3, 10 filters 5×5, s=1, p=0.')+S('Output 28×28×10. Parameters (5·5·3+1)·10 = 760.')+A('Vanishing gradient: repeated multiplication by derivatives &lt;1 (σ′≤0.25) through many layers (or time steps) makes early gradients ≈0. LSTM adds a cell state with additive updates and gates (forget/input/output), so gradient flows through the cell without repeated squashing. '+OUT)+
+Q('2.d','4','MRI tumour detection: CNN or RNN?')+A('CNN: images have local spatial structure; shared filters detect edges/textures at any position with few parameters. RNNs are for sequences.')+
+Q('3.a','8','SVM, w=[2,3], b=−6, x=(1,1).')+S('wᵀx+b = 2+3−6 = −1 &lt; 0.')+A('The point lies <b>below</b> the hyperplane (negative side). Hard margin: needs separable data, no violations; soft margin: slack ξ and C allow errors. See '+K('u2-softkernel','soft margin')+'.')+
+Q('3.b','7','P(D)=0.01, P(+|D)=0.95, P(+|¬D)=0.05.')+S('P(D|+) = 0.95·0.01 / (0.95·0.01+0.05·0.99) = 0.0095/0.0590.')+A('<b>0.161</b>')+
+Q('3.c','6','Gradient boosting vs random forest.')+A('GB fits each new weak learner to the residuals (negative gradient), reducing bias; RF averages independent decorrelated trees, reducing variance. Parallelisation: RF yes, GB sequential. Overfitting: RF robust, GB can overfit noise. Boosting fails on noisy data because it keeps concentrating on the mislabelled/noisy points.')+
+Q('3.d','4','1% fraud: SVM or Naive Bayes? Metric?')+A('Either can work, but use class weights / resampling; NB is a quick baseline giving probabilities, SVM can be stronger with a good kernel. The metric is <b>recall</b> (and precision / F1 or PR-AUC), not accuracy: predicting “no fraud” always gives 99% accuracy.')+
+Q('4.a','8','K-means one iteration: (1,1),(2,2),(8,8),(9,9); C₁=(1,1), C₂=(8,8).')+S('(2,2)→C₁ (1.41 vs 8.49); (9,9)→C₂ (1.41 vs 11.3). C₁ = ((1+2)/2,(1+2)/2) = (1.5,1.5); C₂ = (8.5,8.5).')+A('Agglomerative: bottom-up merging; divisive: top-down splitting. See '+K('u4-cluster','clustering')+'.')+
+Q('4.b','7','PCA and SVD; why dimensionality reduction helps.')+A('PCA: top eigenvectors of covariance; SVD: X=UΣVᵀ, V columns = principal directions, λ=σ²/(n−1). Reduction cuts noise, overfitting and compute, helps visualisation, mitigates the curse of dimensionality. See '+K('u4-pca','PCA')+'.')+
+Q('4.c','7','Genetic algorithm. '+OUT,'')+S('Best chromosome = 11100 (fitness 18). Single-point crossover after bit 3 of 10101 and 11100: 101|01 and 111|00 → offspring <b>10100</b> and <b>11101</b>.')+A('PSO differs from GA: particles with velocity move through the search space guided by personal best and global best (no crossover/mutation); GA evolves a population by selection, crossover, mutation.')+
+Q('4.d','5','Traffic signals: GA or PSO? '+OUT,'')+A('PSO usually converges faster for continuous parameters (signal timings) with few tunables; GA handles discrete/combinatorial plans and escapes local optima via mutation but needs more evaluations. Justify with convergence speed.')
+});
+
+add({id:'p03',title:'Dec 2025 · UE22CS352A · Machine Learning (set 1)',marks:'100 marks',body:
+Q('1.a','7','X/Y table (ID: X,Y,label): 1 T,T,+ · 2 T,T,+ · 3 T,F,+ · 4 T,F,− · 5 F,F,− · 6 F,F,+.')+
+S('H(S)=H(4/6,2/6)=0.9183. X=T: 3+,1− (0.8113), X=F: 1+,1− (1) → weighted 0.8742 → IG(X)=<b>0.0441</b>. Y=T: 2+,0− (0); Y=F: 2+,2− (1) → weighted 0.6667 → IG(Y)=<b>0.2516</b>.')+A('Y has the higher gain. (b) ID3 inductive bias: prefers shorter trees with high-gain attributes near the root (Occam’s razor); it matters because many trees fit the data and this bias decides which one generalises.')+
+Q('1.b','7','Gradient descent, (1,2),(2,3),(3,4), θ=(0,0), α=0.1.')+S('Iter 1: errors [−2,−3,−4]; g₀=−3, g₁=−6.667 → θ₀=0.3, θ₁=0.6667. Iter 2: predictions [0.9667,1.6333,2.3], errors [−1.0333,−1.3667,−1.7]; g₀=−1.3667, g₁=−2.9556 → θ₀=0.4367, θ₁=0.9622.')+A('(b) Small α: slow; large α: overshoot/diverge. Remedy: learning-rate schedule/decay or adaptive optimiser (Adam), monitor the loss. See '+K('u1-linreg','linear regression GD')+'.')+
+Q('1.c','6','Version space, Find-S, hypothesis language.')+A('Version space = all hypotheses consistent with all examples. Find-S: start most specific, generalise minimally on each positive, ignore negatives; limitation: ignores negatives / returns one hypothesis / noise-sensitive. Language: with conjunctions only, a disjunctive concept (Sunny OR Rainy) has an empty version space; allowing disjunctions makes it non-empty but then every example can be memorised (no bias). See '+K('u1-spaces','concept learning')+'.')+
+Q('1.d','5','kNN k=3, q=(3,2): A(1,1)1, B(2,2)1, C(4,4)2, D(4,3)2, E(3,0)2.')+S('Distances: A 2.236, B 1.000, C 2.236, D 1.414, E 2.000. Nearest 3: B (class 1), D (2), E (2).')+A('Votes: class 2 has 2, class 1 has 1 → <b>class 2</b>.')+
+Q('2.a','7','5 independent classifiers 0.60,0.62,0.58,0.61,0.59.')+A('P(majority correct) = Σ over ≥3 correct = <b>0.682632</b> (68.26%). Bagging: parallel bootstrap models, averaging reduces variance, good for high-variance learners; limitation: no bias reduction. Boosting: sequential reweighting, reduces bias, good for weak learners; limitation: sensitive to noise. See '+K('u3-ensemble','ensembles')+'.')+
+Q('2.b','7','1-hidden-neuron net: x=(1,0), t=1, w₁=1, w₂=−1, b_h=0, v=1, b_o=0, hidden sigmoid, linear output, L=½(y−t)².')+
+S('z_h = 1·1 + (−1)·0 = 1 → h = σ(1) = 0.7311. y = v·h + b_o = <b>0.7311</b>. Loss L = ½(0.7311−1)² = <b>0.0362</b>.')+
+S('∂L/∂v = (y−t)·h = (−0.2689)(0.7311) = <b>−0.1966</b>. ∂L/∂w₁ = (y−t)·v·h(1−h)·x₁ = (−0.2689)(1)(0.1966)(1) = <b>−0.0529</b>.')+
+Q('2.c','6','Margin, hard-margin primal, dual.')+A('Margin = distance from boundary to the nearest points (2/‖w‖); maximising it gives better generalisation. Primal: min ½‖w‖² s.t. yᵢ(wᵀxᵢ+b)≥1 (objective maximises margin, constraints force correct side outside the margin). Dual: solution depends only on support vectors (αᵢ>0) and dot products, enabling kernels. See '+K('u2-svm','SVM')+'.')+
+Q('2.d','5','Perceptron, no bias, η=1, x₁=(1,1)+, x₂=(2,0)+, x₃=(0,1)−.')+S('x₁: w·x=0 → y·w·x=0≤0 → w=(1,1). x₂: w·x=2>0 ok. x₃: w·x=1, y·w·x=−1≤0 → w=(1,1)−(0,1)=(1,0).')+A('Final <b>w=(1,0)</b>. Check: x₁ 1>0 ✓, x₂ 2>0 ✓, x₃ score 0 → on the boundary, not strictly correct. So <b>not all correctly classified</b>; a second epoch is needed.')+
+Q('3.a','7','Multinomial NB, V={good,bad,movie}, α=1. Positive: 3 docs (good 4, movie 2 → 6 tokens). Negative: 2 docs (bad 3, movie 2 → 5 tokens). Test: good bad movie.')+
+S('Positive: P=3/5; P(good)=5/9, P(bad)=1/9, P(movie)=3/9 → 0.6·(5/9)(1/9)(3/9)=0.012346. Negative: P=2/5; P(good)=1/8, P(bad)=4/8, P(movie)=3/8 → 0.4·(1/8)(4/8)(3/8)=0.009375.')+A('P(Positive|doc)=0.012346/0.021721=<b>0.568</b>, P(Negative)=0.432 → <b>Positive</b>. (b) Assumes features independent given the class; still works because only the ranking of classes matters and errors in the independence assumption often cancel; needs little data.')+
+Q('3.b','7','EM for GMM.')+A('Model p(x)=Σπₖ N(x|μₖ,Σₖ), likelihood = Πᵢ p(xᵢ). E-step: responsibilities γᵢₖ. M-step: update πₖ, μₖ, Σₖ with γ-weighted statistics. Advantage: handles soft/elliptical clusters, gives probabilities; limitation: local optima, needs K, sensitive to initialisation/singular covariances. See '+K('u3-em','EM/GMM')+'.')+
+Q('3.c','6','Bayes optimal; MLE vs MAP.')+A('Bayes optimal classifier predicts argmax_v Σ_h P(v|h)P(h|D); optimal for 0-1 loss because it picks the class with the largest posterior probability, which minimises expected misclassification. MLE maximises P(D|θ); MAP maximises P(D|θ)P(θ) (adds a prior; equals MLE with a uniform prior).')+
+Q('3.d','5','Viterbi: π=(H .5, C .5); A: HH .6, HC .4, CH .5, CC .5; B: H(A .7,B .3), C(A .4,B .6); O=A,B,A.')+
+S('δ₁ = (H 0.35, C 0.20). δ₂(H)=0.3·max(0.35·0.6=0.21, 0.2·0.5=0.10)=0.063 (from H); δ₂(C)=0.6·max(0.35·0.4=0.14, 0.2·0.5=0.10)=0.084 (from H). δ₃(H)=0.7·max(0.063·0.6=0.0378, 0.084·0.5=0.042)=0.0294 (from C); δ₃(C)=0.4·max(0.063·0.4=0.0252, 0.084·0.5=0.042)=0.0168 (from C).')+A('Best final state H (0.0294); backtrack H ← C ← H. Sequence <b>H, C, H</b>.')+
+Q('4.a','7','Conv layer input 28×28×3, 8 filters 3×3, s=1, p=0, biases.')+A('Params = (3·3·3+1)·8 = <b>224</b>. Output 26×26×8. Max pooling takes the max of each window: shrinks the map, keeps strong activations, adds small translation tolerance, and has no parameters.')+
+Q('4.b','7','RNN; vanishing gradient; architectures.')+A('RNN = network with a hidden state fed back at each time step for sequences. Vanishing gradient: gradient through many steps is multiplied by factors &lt;1 so it shrinks to ~0 and early inputs stop influencing learning. Fixes: LSTM, GRU (also ReLU, residual connections, gradient clipping for explosion). '+OUT)+
+Q('4.c','6','GAN. '+OUT,'')+A('Two networks: generator (makes fake samples from noise) and discriminator (real vs fake). Generator tries to fool the discriminator; discriminator tries to detect fakes. Training alternates in a minimax game until the discriminator cannot tell real from fake.')+
+Q('4.d','5','Attention. '+OUT,'')+A('Attention lets each token weigh all other tokens: Attention(Q,K,V)=softmax(QKᵀ/√d)V. Three vectors: Query, Key, Value. Better than RNNs for long sequences: direct links between any two positions (no information bottleneck, no vanishing gradient through time) and parallel training.')
+});
+})();
