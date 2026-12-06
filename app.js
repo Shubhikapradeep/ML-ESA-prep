@@ -20,6 +20,7 @@ function draw(){
    hd.onclick=()=>body.classList.toggle('hide');
    s.querySelector('input').onchange=e=>{rev[t.id]=e.target.checked;if(!e.target.checked)delete rev[t.id];save();draw();location.hash=t.id};
    main.appendChild(s);
+   s.querySelectorAll('.m .mx').forEach(e=>{try{katex.render(e.textContent,e,{displayMode:false,throwOnError:true})}catch(err){e.style.color='red';e.title=err.message}});
    if(t.init)t.init(s);
   }
  }

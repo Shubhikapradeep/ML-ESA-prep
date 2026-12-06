@@ -27,8 +27,8 @@ P({unit:4,id:'u4-mlops',title:'MLOps & deployment: lifecycle, drift, PSI numeric
 <table><tr><th>CI</th><td class="l">test code, data schemas and training scripts on every pull request</td></tr><tr><th>CD</th><td class="l">auto-deploy tested pipelines dev → staging → prod</td></tr><tr><th>CT</th><td class="l">auto-retrain and evaluate on a schedule or on a drift trigger</td></tr><tr><th>CM</th><td class="l">continuously monitor service health, data quality, drift, accuracy</td></tr></table>
 <h3>Drift</h3>
 <ul><li><b>Data (covariate) drift:</b> input distribution P(x) changes (younger customers arrive).</li><li><b>Concept drift:</b> relation P(y|x) changes (what “fraud” looks like changes).</li><li><b>Label/prior drift:</b> class proportions change.</li></ul>
-<div class="f">PSI = Σᵢ (Pᵢ − Qᵢ) · ln(Pᵢ / Qᵢ)     Q = training share, P = live share per bin
-rule of thumb: &lt;0.1 stable · 0.1–0.2 moderate · &gt;0.2 significant → investigate / retrain</div>
+<div class="m"><span class="mx">\\mathrm{PSI}=\\sum_i (P_i-Q_i)\\,\\ln\\frac{P_i}{Q_i}</span><span class="mn">Q = training share, P = live share per bin</span>
+<span class="mt">Rule of thumb: below 0.1 stable · 0.1 to 0.2 moderate · above 0.2 significant, so investigate / retrain.</span></div>
 <div class="q"><b class="h">Q</b>Tenure bins, training Q = (0.20, 0.25, 0.30, 0.25), live P = (0.40, 0.25, 0.20, 0.15). Compute PSI.</div>
 <div class="step">Bin1: (0.40−0.20)·ln(2) = 0.20×0.6931 = <b>0.1386</b> · Bin2: 0 · Bin3: (−0.10)·ln(0.667) = (−0.10)(−0.4055) = <b>0.0405</b> · Bin4: (−0.10)·ln(0.6) = (−0.10)(−0.5108) = <b>0.0511</b></div>
 <div class="ans">PSI = 0.1386+0+0.0405+0.0511 = <b>0.2303 &gt; 0.20</b> ⇒ significant drift ⇒ trigger investigation and Continuous Training. Triage first: most “drift” alerts are broken upstream pipelines, so check data quality before retraining.</div>
